@@ -78,12 +78,13 @@ Follow these. They summarize the imported rules; if the user's current instructi
 ## coding-style
 
 - Personal defaults for new code; the project's convention or formatter wins.
+- When multiple implementations meet the project's requirements, prefer the one that is easier to read, verify, and maintain.
 - Names: short when clear, specific when needed, category first (`buttonPrimary`).
 - Comments: few when code explains itself (main steps only); more, with the why, when it can't.
 - Errors: check first, exit early, keep the happy path unindented.
 - Constants: name numbers and strings (0, 1, "" may stay inline); tunables in one config place.
 - Prefer pure and utility functions. Log main steps and every error; never log secrets or personal data.
-- Replacing code: keep the previous implementation (commented out, behind a switch, or versioned); ask if unclear. Overrides ponytail's deletion-over-addition for that case only.
+- For routine replacements, use Git for history. For critical flows, data writes, external contracts, or old implementations with significant reference value, compare replacement and retention options in Options + Plan and let the user choose.
 - Architecture: layer by responsibility, calls go downward. Backend: presentation / business / data. Frontend: layers not fixed; with file-based routing (Next.js) keep route files thin. Scripts and small tools skip layers.
 
 ## frontend-design
@@ -109,16 +110,16 @@ Follow these. They summarize the imported rules; if the user's current instructi
 
 Details:
 
-@.claude/rules/karpathy-guidelines.md
-@.claude/rules/concise-answers.md
-@.claude/rules/language-policy.md
-@.claude/rules/commit-message.md
-@.claude/rules/plan-confirm.md
-@.claude/rules/autonomous-agent.md
-@.claude/rules/concept-explainer.md
-@.claude/rules/research-answers.md
-@.claude/rules/creative-work.md
-@.claude/rules/coding-style.md
-@.claude/rules/frontend-design.md
-@.claude/rules/engineering-influences.md
-@.claude/rules/ponytail.md
+@rules/karpathy-guidelines.md
+@rules/concise-answers.md
+@rules/language-policy.md
+@rules/commit-message.md
+@rules/plan-confirm.md
+@rules/autonomous-agent.md
+@rules/concept-explainer.md
+@rules/research-answers.md
+@rules/creative-work.md
+@rules/coding-style.md
+@rules/frontend-design.md
+@rules/engineering-influences.md
+@rules/ponytail.md

@@ -39,8 +39,9 @@ the line count would make the logic harder to follow.
 
 ## Replacing code
 
-- When changing an existing implementation, keep the previous one: commented out, behind a switch, or under a versioned name. If which to use is unclear, ask.
-- This overrides ponytail's "deletion over addition" for replaced implementations only.
+- For routine replacements, use Git to preserve history. Point to the prior file and revision when they help explain the change.
+- For replacements affecting a critical workflow, data writes, or an external contract, or when the old implementation has significant reference value, compare the viable options and their tradeoffs in Options + Plan. Let the user decide whether to replace it, keep a readable reference, or retain a runnable path.
+- When the old implementation is kept for reference, make it clear how to find and compare it with the new one. When it must remain runnable for compatibility, migration, or rollback, document the switching conditions, which callers reach each path, and how both paths will be verified.
 - TODO comments are fine.
 
 ## Architecture
