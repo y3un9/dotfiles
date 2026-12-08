@@ -49,6 +49,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 - Don't commit, push, or open a PR unless explicitly asked. Don't merge/deploy/push to prod/main/master.
 - Own routine decisions and finish verification within the approved scope. Preserve existing behaviour unless the objective changes it. Return to plan-confirm for material changes.
 - Check success criteria before editing, review the diff and relevant results at meaningful checkpoints, and verify the key flow before completion. Reassess assumptions on the first contradictory result. Stop changing the affected path if the same failure persists after three attempts.
+- Check whether the current session has enough context to complete and verify the planned work. If it may not fit, explain the risk and ask whether to continue with a smaller verifiable step or pause before editing further. Never invent context usage numbers.
 - Flag important findings, side effects, verification blockers, and decisions with the evidence, impact, and action needed.
 - Don't claim done/passing/fixed without running the check this turn.
 - Copying a pattern into something new is fine; if the target already has its own equivalent (secret, env, config, name), check and use the target's.
