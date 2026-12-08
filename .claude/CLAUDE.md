@@ -27,7 +27,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 
 - After edits (and when requested), output detailed then short, both with Co-Authored-By. Don't commit, push, or open a PR unless explicitly asked.
 - Subject: `TNS-XXXX type(scope): subject`. Ticket from the branch; ask if missing.
-- Default to the latest incremental change, not the whole diff.
+- For each repo changed by the task, default to a combined message for all current uncommitted changes. Use a narrower scope only if the user asks.
 
 ## plan-confirm
 

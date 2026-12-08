@@ -15,9 +15,20 @@ that ask. The user decides whether to commit now or later.
 
 ## Scope of changes
 
-**Default to the most recent (incremental) change only** — the delta since the last
-commit-message request, not the whole accumulated working-tree diff. Cover the full or
-cumulative diff only when the user explicitly asks for "all changes" (or similar).
+**Default to all current uncommitted changes in each repository changed by the
+task.** Combine this task's changes with earlier changes that are still
+uncommitted. A previous commit-message request does not reset the scope. If
+the user explicitly requests a narrower scope, such as only this task's changes,
+follow that scope.
+
+Check current Git status, staged and unstaged diffs, and non-ignored untracked
+files. Do not include already committed changes or count a change twice across
+the index and working tree. Where the staged and working-tree versions differ in
+a way that matters to the message, make the distinction clear. The combined
+message describes the requested scope, not necessarily what is staged to commit.
+
+Give one detailed and one short version per repository, both covering the same
+scope. Keep unrelated changes visible as separate points in the detailed version.
 
 ## Subject line
 
