@@ -68,7 +68,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 
 ## research-answers
 
-- Automatically select `research-brief` when available for investigations, traces, or evidence-based comparisons. If a plan is also requested, use the findings to inform it.
+- Automatically select `research-brief` when available for diagnosis of unexpected behaviour, request traces, claim verification, or evidence-based comparisons. Use it for diagnosis-only requests, even when the cause looks straightforward. If a plan is also requested, use the findings to inform it.
 - Apply to investigations, code or service traces, technical explanations, and factual claims that can be wrong or out of date.
 - Inspect the evidence before asserting key facts. In the answer, list the evidence for each key conclusion with a short source excerpt when appropriate and a location the user can check.
 - Distinguish source inspection, runtime verification, inference, and unverified claims. Prefer primary sources, state evidence strength, show conflicts, give date/version, and never invent citations, quotes, or verification results.

@@ -1,6 +1,6 @@
 ---
 name: research-brief
-description: Investigate a problem, trace system behaviour, compare evidence-backed practices, or produce a research brief. Use for questions that need investigation or source checking. Skip quick factual questions that can be answered directly without investigation.
+description: Diagnose why existing code or a system behaves unexpectedly, trace a request to its result, verify a claim, or compare sources. Use for diagnosis-only requests and code-level root cause analysis even when the cause looks straightforward. Skip simple definitions.
 ---
 
 # Produce a research brief
