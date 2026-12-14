@@ -30,3 +30,24 @@ instructions. They do not establish consistent global skill selection or
 compliance with rules that the client did not load. Claude Code, Cursor,
 Antigravity, and DeepSeek Harness were not retested in this run. No global
 configuration was changed.
+
+## Planning handoff retest
+
+Retested the same two implementation prompts on 2026-12-14. The temporary
+repositories used the revised change-plan skill at project scope and the
+installed PRD and commit-message skills at user scope. We disabled the older
+user-level change-plan copy for those CLI invocations only. No project
+`AGENTS.md` or Claude rules were added. The normal approval pause and
+same-thread resume were exercised in workspace-write mode.
+
+| Scenario | Retest result |
+| --- | --- |
+| New manager approval workflow | Codex read both change-plan and PRD skills and listed the planned PRD before implementation. Git state was unchanged before approval. After approval, the tool trace and filesystem observations showed the PRD was written while `leave.py` still matched its starting content. The report included a before/after diagram, an actual-file table with line counts, verification results, and two commit messages. |
+| Invalid leave reason with a pre-existing README edit | Codex read the change-plan skill without selecting PRD. It changed only `leave.py` after approval. The README diff matched the starting state byte for byte. The report listed it separately while the combined commit message covered both changes. |
+
+Independent Python checks passed for approval, rejection, authorization,
+duplicate decisions, and valid and invalid leave reasons. Both fixtures
+kept the original HEAD and index. The result demonstrates the revised skill
+handoff in these two runs. Global automatic selection of the revised
+change-plan skill and other clients were not retested. The earlier creative
+skill results remain unchanged.

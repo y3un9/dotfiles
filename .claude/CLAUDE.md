@@ -34,6 +34,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 ## plan-confirm
 
 - Automatically select `draft-change-plan` when available for explicit plan requests or material changes that need a plan.
+- For a new feature or material user workflow change, draft the requirements with `draft-prd` when available. Include the PRD in the file plan and save it after approval, before implementation.
 - Before planning, present plausible interpretations for unresolved requirements that affect the outcome. Explain the differences and wait for the user to clarify.
 - Before proposing frontend or backend changes, check comparable features and shared code. Reuse suitable implementations or follow existing patterns. Name the relevant files and explain any gap that warrants extending shared code or adding new code.
 - Present one to three viable options for material product, UI/UX, or implementation decisions. Compare reliability, risk, and innovation. Give the recommendation and draft plan together. Use decisions already made. Explain why if only one approach is viable.

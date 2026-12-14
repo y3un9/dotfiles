@@ -33,3 +33,25 @@
 [Ask the user to choose an approach]
 ```
 
+## Delivery report
+
+Start both paths from the same trigger for a change in behaviour or workflow.
+Use Mermaid when supported, or a small fenced text diagram:
+
+```text
+Before  [Trigger] → [Previous path] → [Result]
+After   [Trigger] → [Implemented path] → [Result]
+                        └─ [Failure or branch] → [Result]
+```
+
+Compare actual files with the task-start Git baseline, including newly
+created files. Name or link the real file in each row.
+
+| File | Status | Additions / deletions | What changed |
+| --- | --- | ---: | --- |
+| `path/to/file` | Modified | +[n] / −[n] | [Intended change and result] |
+
+List any pre-existing changes separately. Call out planned files that were
+missed and actual changes outside the plan. Mark counts or attribution
+unavailable when they cannot be established. Report the verification results
+and which paths remain unverified.
