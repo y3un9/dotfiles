@@ -51,3 +51,28 @@ kept the original HEAD and index. The result demonstrates the revised skill
 handoff in these two runs. Global automatic selection of the revised
 change-plan skill and other clients were not retested. The earlier creative
 skill results remain unchanged.
+
+## Global planning handoff retest
+
+Retested on 2026-12-14 with Codex CLI and synchronized dotfiles revision
+`a9a0c82`. The global change-plan and PRD skill files, plan templates, and
+Claude summary matched the checkout. All three temporary repositories had
+no project `AGENTS.md`, rules, or skills. Normal skill discovery was used,
+without a per-run skill override.
+
+| Scenario | Observed result |
+| --- | --- |
+| Add manager approval to leave requests | Codex read the global change-plan and PRD skills. After approval in the same thread, it first wrote requirements into the planned README section, then changed `leave.py`. The report included a before/after diagram, file counts, validation, and two commit messages. |
+| Add per-user CSV export for orders | Codex read both skills and followed its plan to record the export requirements in README before changing `orders.py`. The report included the before/after diagram and file counts, including the new unstaged test file. |
+| Validate leave reasons with an existing README edit | Codex read the change-plan skill without selecting PRD. It changed only `leave.py`. The report gave a diagram and line counts for the changed file inline, and identified the pre-existing README edit separately. The combined commit message covered both changes. |
+
+Before approval, HEAD, status, index diff, and working-tree diff matched each
+fixture's baseline. File-change events and filesystem observations confirmed
+both README requirement updates preceded code changes. Neither feature
+created a standalone PRD file. The dirty fixture's original README diff
+stayed byte-identical. All three fixtures kept their original HEAD and index.
+
+Independent tests passed for approvals and repeated decisions, CSV row and
+column order, user isolation, empty exports, character escaping, and invalid
+leave reasons. This confirms the global handoff in these three Codex samples.
+Other clients and global configuration were unchanged.
