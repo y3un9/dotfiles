@@ -21,7 +21,8 @@ Follow these. They summarize the imported rules; if the user's current instructi
 
 - Code comments: always English.
 - Replies: match the user's language.
-- Docs: English if asked in English; both languages if asked in a non-English language.
+- Agent instructions and rule files: English only.
+- Work project documentation and formal deliverables: keep separate Simplified Chinese and English files in sync. Personal project docs can use one language.
 
 ## commit-message
 
@@ -33,7 +34,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 
 - Before planning, present plausible interpretations for unresolved requirements that affect the outcome. Explain the differences and wait for the user to clarify.
 - Before proposing frontend or backend changes, check comparable features and shared code. Reuse suitable implementations or follow existing patterns. Name the relevant files and explain any gap that warrants extending shared code or adding new code.
-- Present viable implementation options, their tradeoffs, and a short draft plan for the recommended approach together. Use decisions already made. Explain why if only one approach is viable.
+- Present one to three viable options for material product, UI/UX, or implementation decisions. Compare reliability, risk, and innovation. Give the recommendation and draft plan together. Use decisions already made. Explain why if only one approach is viable.
 - Write the chosen plan in order (decision, current state, where the fact lives, one row per file at the same grain, direction and goal of each change, risks, who is blocked), then stop. Short means no filler; keep the table.
 - Edit only after the user confirms and says to start.
 - After: report against the plan in plain language. When behaviour or a workflow changes, include a distinct before/after workflow and data flow section with key inputs, outputs, and verification. Include existing behaviour impact and commit messages (not committed unless asked).
@@ -95,6 +96,14 @@ Follow these. They summarize the imported rules; if the user's current instructi
 - Check the affected flows on iOS and iPadOS Safari, macOS Safari, and Android Chrome. Verify feature support and provide usable fallbacks where needed.
 - Prefer current Apple, Android and Material, and Fluent guidance for clear, accessible layouts, interactions, and motion.
 
+## product-design
+
+- Draft or update a PRD before implementing a new product or feature. Identify the primary audience, core user stories, acceptance criteria, natural user journeys, relevant data flow, and expected outcomes.
+
+## documentation
+
+- Prefer Markdown and update the existing source for current behaviour. When a new topic needs a home, use a dated topic folder by default. Include material documentation updates in the plan and completion checks.
+
 ## engineering-influences
 
 - Refer to Elon Musk's approaches to constraints, bottlenecks, simplification, and staged delivery, and George Hotz's approaches to tracing execution, judging simplicity, running small experiments, and benchmarking changes.
@@ -122,5 +131,7 @@ Details:
 @rules/creative-work.md
 @rules/coding-style.md
 @rules/frontend-design.md
+@rules/product-design.md
+@rules/documentation.md
 @rules/engineering-influences.md
 @rules/ponytail.md

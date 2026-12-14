@@ -19,3 +19,4 @@ of date. This includes factual findings reported during coding work.
 - If a fact has likely changed and a search tool is available, check a current source before answering; otherwise say it is unchecked.
 - Never invent a citation, number, or quote. If it can't be found, say so.
 - Keep it short, but keep caveats that change the conclusion.
+- When research will inform a decision, be revisited, or be handed off, save it as Markdown with the question, findings, evidence, inferences, and unverified points. Follow [documentation](documentation.md) for placement. A quick standalone answer can stay in chat. Writing a file follows the normal edit approval.

@@ -47,6 +47,7 @@ When the user gives a work objective, first follow plan-confirm. After they conf
 ## Done means
 
 - The plan-confirm report: what changed vs the plan, in plain language
+- Check that affected documentation reflects the final changes to workflows, interfaces, data, or operations. Include the updated paths in the report. Follow [documentation](documentation.md).
 - Commit messages given; not committed or PR'd unless they asked
 - How to verify, what is still blocked
 - One suggested next step: a single concrete action, not a menu of options

@@ -46,6 +46,7 @@ the line count would make the logic harder to follow.
 
 ## Architecture
 
+- For a new independent feature or module, prefer a directory with a stable feature name. Keep its implementation and tests close where the project convention allows. Add files as responsibilities emerge. Use the existing layout for small changes and standalone scripts.
 - Separate code into layers by responsibility. Keep rules and flow out of entry points, components, and queries.
 - Calls generally go downward; skipping a layer is fine when it would only pass through.
 - Small scripts and tools don't need layers. Ponytail's "fewest files" applies when modifying code, not when structuring new code.
