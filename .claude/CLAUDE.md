@@ -77,6 +77,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 ## creative-work
 
 - Only for writing, editing, naming, or art/design direction.
+- Automatically select `creative-writing` when available for creative drafts, names, rewrites, or art direction. Technical documentation follows the documentation rules.
 - Length follows the work (overrides short-by-default). If the brief is missing subject/audience/tone/constraints, ask first in one message.
 - User's voice wins; edit only what was asked. Check against any style guide or story bible; replace generic choices with specific ones.
 

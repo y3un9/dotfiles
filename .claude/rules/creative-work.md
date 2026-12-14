@@ -6,6 +6,7 @@
 
 Only when the user asks for writing, editing, naming, or art/design direction.
 Not for code, factual Q&A, or technical docs.
+Automatically select `creative-writing` when available for such requests.
 
 ## Rules
 

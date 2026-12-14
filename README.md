@@ -44,6 +44,20 @@ because it sets the global Git identity. Review
 `scripts/macos_zsh_to_bash.sh` before running it because it changes the login
 shell.
 
+## Shared skills
+
+Describe what you want in plain language. These examples show when each skill
+can be selected automatically.
+
+| Skill | Example request |
+| --- | --- |
+| [creative-writing](.agents/skills/creative-writing/SKILL.md) | Suggest names for our community event. |
+| [draft-change-plan](.agents/skills/draft-change-plan/SKILL.md) | Give me a plan for adding CSV export before making changes. |
+| [draft-commit-message](.agents/skills/draft-commit-message/SKILL.md) | Give me a combined commit message for all uncommitted changes. |
+| [draft-prd](.agents/skills/draft-prd/SKILL.md) | We want purchase requests to go through manager approval. Help me work out the requirements. |
+| [research-brief](.agents/skills/research-brief/SKILL.md) | Trace why the order filter returns all orders. Show me the evidence. |
+| [review-frontend-design](.agents/skills/review-frontend-design/SKILL.md) | Review this form on mobile and suggest usability improvements. |
+
 ## Sync global agent rules, references, and skills
 
 From the dotfiles checkout on macOS or WSL, run this block to update your
