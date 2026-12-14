@@ -1,6 +1,7 @@
 # Product Design
 
 - Draft a product requirements document (PRD) before implementing a new product or feature. Update the relevant PRD if one exists. Scale it to the work: a small feature can use one page, and a routine bug fix follows the normal plan.
+- At intake, automatically select `draft-prd` when available for a new product, feature, or material change to a user workflow, even when the user describes only the desired outcome. For a routine fix or minor change that preserves the intended workflow, use the normal plan.
 - When the task includes implementation, draft or discuss the PRD in chat before edit approval. Once edits are approved, save or update the PRD before changing the implementation. Treat a request to write a PRD alone as a documentation task under the normal edit workflow.
 - Identify the primary audience, the situation that triggers the task, how people do it today, and where they get stuck. Distinguish operators, approvers, and recipients when they have different needs. Check user feedback, observation, or usage data where available. Look for comparable products and prior internal work, and explain what carries over. Mark assumptions and evidence gaps.
 - Write core user stories as role, situation, desired outcome, and why it matters. Give each core story observable acceptance criteria. State the intended product outcome, how to measure it after release, the first usable scope, what is deferred, and the main risks.

@@ -3,6 +3,7 @@
 ## Scope and responsive layouts
 
 - Apply when designing or changing a web interface. Check the project's design system, components, responsive breakpoints, and browser support targets first. Follow the project's conventions where they exist.
+- Automatically select `review-frontend-design` when available for design or review of a user-facing web interface or interaction. For a new feature with an undecided product workflow, first establish the requirements with `draft-prd`.
 - Use the fallback breakpoints below only when the project has no breakpoint policy. Measure the CSS viewport width, and use the device names as layout labels.
 
 | Layout | CSS viewport width |

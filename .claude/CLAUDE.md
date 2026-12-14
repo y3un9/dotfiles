@@ -96,10 +96,12 @@ Follow these. They summarize the imported rules; if the user's current instructi
 - Start mobile-first and cover mobile, tablet, and desktop. Follow project design and breakpoint conventions. When the project has no breakpoints, use 768px for tablet and 1024px for desktop by CSS viewport width.
 - Check the affected flows on iOS and iPadOS Safari, macOS Safari, and Android Chrome. Verify feature support and provide usable fallbacks where needed.
 - Prefer current Apple, Android and Material, and Fluent guidance for clear, accessible layouts, interactions, and motion.
+- Automatically select `review-frontend-design` when available for web interface design and review.
 
 ## product-design
 
 - Draft or update a PRD before implementing a new product or feature. Identify the primary audience, core user stories, acceptance criteria, natural user journeys, relevant data flow, and expected outcomes.
+- Automatically select `draft-prd` when available for a plain-language request for a new product, feature, or material change to a user workflow. Routine fixes and minor changes that preserve the intended workflow follow the normal plan.
 
 ## documentation
 
