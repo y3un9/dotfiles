@@ -34,7 +34,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 ## plan-confirm
 
 - Automatically select `draft-change-plan` when available for explicit plan requests or material changes that need a plan.
-- For a new feature or material user workflow change, draft the requirements with `draft-prd` when available. Include the PRD in the file plan and save it after approval, before implementation.
+- For a new feature or material user workflow change, draft the requirements with `draft-prd` when available. Name the dedicated PRD file in the plan and save it after approval, before implementation.
 - Before planning, present plausible interpretations for unresolved requirements that affect the outcome. Explain the differences and wait for the user to clarify.
 - Before proposing frontend or backend changes, check comparable features and shared code. Reuse suitable implementations or follow existing patterns. Name the relevant files and explain any gap that warrants extending shared code or adding new code.
 - Present one to three viable options for material product, UI/UX, or implementation decisions. Compare reliability, risk, and innovation. Give the recommendation and draft plan together. Use decisions already made. Explain why if only one approach is viable.
@@ -105,6 +105,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 ## product-design
 
 - Draft or update a PRD before implementing a new product or feature. Identify the primary audience, core user stories, acceptance criteria, natural user journeys, relevant data flow, and expected outcomes.
+- Reuse the existing PRD for the topic, or follow the project's PRD layout. With no project convention, use `docs/YYYY-MM-DD-topic/prd.md`. A README can link to the PRD.
 - Automatically select `draft-prd` when available for a plain-language request for a new product, feature, or material change to a user workflow. Routine fixes and minor changes that preserve the intended workflow follow the normal plan.
 
 ## documentation

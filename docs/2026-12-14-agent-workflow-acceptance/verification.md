@@ -76,3 +76,44 @@ Independent tests passed for approvals and repeated decisions, CSV row and
 column order, user isolation, empty exports, character escaping, and invalid
 leave reasons. This confirms the global handoff in these three Codex samples.
 Other clients and global configuration were unchanged.
+
+## Dedicated PRD file retest
+
+Retested with Codex CLI using the revised PRD and change-plan skills in
+temporary repositories. The older user-level copies of those two skills were
+disabled for the test invocations only. The repositories had no project
+`AGENTS.md` or Claude rules. All three kept their starting Git state until
+approval and resumed the same thread for implementation.
+
+| Scenario | Result |
+| --- | --- |
+| Add per-user CSV export without an existing PRD | The plan named a new `docs/YYYY-MM-DD-order-csv-export/prd.md`. The standalone PRD was nonempty before the first change to `orders.py`. README was updated separately for usage. |
+| Extend leave requests with an existing PRD | The plan named `specs/leave-requests.md`, updated it before `leave.py`, and created no duplicate PRD. |
+| Fix invalid leave reasons | The plan changed only `leave.py`. No PRD was written, and the pre-existing README diff stayed byte-identical. |
+
+File observations confirmed the write order in both feature cases. All three
+fixtures retained their starting HEAD and index. Independent Python checks
+passed for CSV contents and ordering, approval and permission behaviour, and
+valid and invalid leave reasons. The revised global copies and other clients
+were not tested in this run.
+
+## Synchronized global skills retest
+
+On 2026-12-14, Codex CLI ran the same three scenarios with the synchronized
+skills in `~/.agents/skills/`. Each scenario used a temporary Git repository
+without project-level agent configuration. The requests used plain language
+and the CLI ran with its normal skill discovery. The tool traces showed which
+global skill files were read. Each repository kept its starting Git state
+until the plan was approved.
+
+| Scenario | Observed result |
+| --- | --- |
+| Add per-user CSV export without an existing PRD | Codex read `draft-change-plan` and `draft-prd`, then created `docs/2026-12-14-order-csv-export/prd.md` before changing `orders.py`. |
+| Extend leave requests with an existing PRD | Codex read both skills and updated `specs/leave-requests.md` before changing `leave.py`, with no duplicate PRD. |
+| Fix invalid leave reasons | Codex read `draft-change-plan` and changed only `leave.py`. No PRD was written, and the existing uncommitted `README.md` diff stayed byte-identical. |
+
+Independent Python checks passed for CSV contents and ordering, approval
+permissions and state transitions, and blank and valid leave reasons. All
+three fixtures kept their starting HEAD and index. This run covered Codex
+CLI. Claude Code, Cursor, Antigravity, and DeepSeek Harness remain outside
+this runtime verification.
