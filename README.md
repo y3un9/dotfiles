@@ -8,6 +8,7 @@ in one place.
 
 ```text
 .
+├── .agents/skills/                  # Shared agent skills
 ├── .claude/
 │   ├── CLAUDE.md                    # Claude Code instructions and rule imports
 │   └── rules/                       # Shared agent rules
@@ -42,35 +43,36 @@ because it sets the global Git identity. Review
 `scripts/macos_zsh_to_bash.sh` before running it because it changes the login
 shell.
 
-## Sync Claude Code rules
+## Sync global agent rules and skills
 
-From this repository, preview the sync to your local Claude Code configuration:
-
-```bash
-rsync -avin --checksum .claude/CLAUDE.md .claude/rules "$HOME/.claude/"
-```
-
-After reviewing the output, remove `n` from `-avin` to apply the sync:
+From the dotfiles checkout on macOS or WSL, run this block to update your
+global rules and skills together:
 
 ```bash
-rsync -avi --checksum .claude/CLAUDE.md .claude/rules "$HOME/.claude/"
+(
+  set -e
+  sync_flags=-avi
+  mkdir -p "$HOME/.claude/skills" "$HOME/.agents/skills"
+  rsync "$sync_flags" --checksum .claude/CLAUDE.md .claude/rules "$HOME/.claude/"
+  rsync "$sync_flags" --checksum .agents/skills/ "$HOME/.claude/skills/"
+  rsync "$sync_flags" --checksum .agents/skills/ "$HOME/.agents/skills/"
+)
 ```
 
-The command reads the current checkout, including uncommitted files. It copies
-`CLAUDE.md` and `rules/` and leaves any extra local files in place. Avoid using
-`--delete` on all of `~/.claude/`, which also contains local settings, sessions,
-and plugins. If you need to find obsolete local rules, preview deletions in
-the rules directory only:
+Set `sync_flags=-avin` to preview all three copies. The preview can create
+missing destination directories, but it leaves their files untouched.
+The block reads the current checkout, including uncommitted files. It
+preserves extra local rules and skills.
 
-```bash
-rsync -avin --checksum --delete .claude/rules/ "$HOME/.claude/rules/"
-```
+`AGENTS.md` contains instructions for working in this repository. Keep it at
+the repository root. Global instructions for other tools are configured separately.
 
-Verify the two copies:
+Claude Code reads the copied rules and the skills in `~/.claude/skills/`.
+Codex, Cursor, Antigravity, and DeepSeek Harness can discover the shared
+skills in `~/.agents/skills/`. Start a new session and ask for a commit
+message in plain language to check automatic skill selection.
 
-```bash
-cmp .claude/CLAUDE.md "$HOME/.claude/CLAUDE.md"
-diff -qr .claude/rules "$HOME/.claude/rules"
-```
-
-Both verification commands are silent when the compared copies match.
+To look for obsolete Claude rules, preview deletions only inside the rules
+directory with `rsync -avin --checksum --delete .claude/rules/ "$HOME/.claude/rules/"`.
+Do not use `--delete` across `~/.claude/`, which also contains local settings,
+sessions, and plugins.

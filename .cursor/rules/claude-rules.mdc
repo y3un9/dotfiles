@@ -16,5 +16,8 @@ engineering-influences, ponytail
 
 Also read `.claude/CLAUDE.md` (fall back to `~/.claude/CLAUDE.md`) for the summary.
 
+Automatically select the `draft-commit-message` skill from `.agents/skills/`
+for commit message requests and post-edit commit message handoffs when available.
+
 If a Cursor rule and a Claude rule conflict, follow the Claude rule unless the
 user says otherwise. Do not copy these files into `.cursor/rules/`.
