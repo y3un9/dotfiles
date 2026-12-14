@@ -8,6 +8,10 @@ Apply when investigating a problem, tracing code or service behaviour, explainin
 a technical principle, or answering a factual question that can be wrong or out
 of date. This includes factual findings reported during coding work.
 
+Automatically select `research-brief` when available for requests that need
+investigation, tracing, or comparison. Use the findings to inform a change
+plan when the user asks for both.
+
 ## Rules
 
 - Before stating a key claim as fact, inspect the evidence and confirm it directly supports the claim. For system behaviour, prefer the relevant source code, configuration, logs, traces, or test results. For external facts, prefer primary sources such as official docs, standards, papers, and datasets. Say when only secondary sources were found.

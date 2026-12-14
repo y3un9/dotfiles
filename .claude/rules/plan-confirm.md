@@ -6,6 +6,10 @@ Why: edits are hard to undo in a shared tree, and the user wants to approve dire
 
 Read-only questions skip this rule.
 
+Automatically select `draft-change-plan` when available for an explicit plan
+request or a material change that needs a plan. When investigation and a plan
+are both requested, base the plan on the findings.
+
 ## Before planning
 
 1. **Clarify the requirements.** Check the relevant code and documentation first. For each remaining ambiguity that affects scope, behaviour, or the expected result, present the plausible interpretations together and explain what each would deliver. Ask which one the user means and wait for the answer before planning. Use decisions the user has already made.
@@ -19,40 +23,7 @@ Read-only questions skip this rule.
 
 In an interactive Claude Code session, use `AskUserQuestion` when available to present the choices. Put any context or tradeoffs that need more room in the accompanying message. When the tool is unavailable, use the same format in plain text and wait for the user's reply.
 
-### Decision prompt templates
-
-**Clarify the requirement**
-
-```text
-[Relevant context]
-[Question about the unresolved requirement]
-
-- [Option] — [Interpretation and effect on the outcome]
-  [Repeat for each plausible interpretation]
-
-[Ask the user to choose or describe another interpretation]
-```
-
-**Compare implementation approaches and show a draft plan**
-
-```text
-[Confirmed goal and relevant constraints]
-
-- [Approach] — [How it works]
-  - Reliability / Risk / Innovation: [Rating and reason for each]
-  - Benefits: [Benefits]
-  - Drawbacks: [Drawbacks and relevant risks]
-  [Repeat for each viable approach]
-
-[Recommended approach and reason]
-
-[Draft plan for the recommended approach]
-- [Likely files or modules, including documents to create or update, and intended changes]
-- [Current workflow and data flow diagram, plus the proposed path where useful]
-- [Verification]
-
-[Ask the user to choose an approach]
-```
+Use the [decision prompt templates](../../.agents/skills/draft-change-plan/references/plan-templates.md) when helpful.
 
 After the user chooses, complete the per-file plan below or update it for the selected approach. If the draft already meets the per-file plan requirements and the user chooses that approach, use it as the final plan without repeating it. Wait for confirmation of the final plan and an explicit instruction to start.
 
