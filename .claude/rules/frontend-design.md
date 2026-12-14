@@ -30,6 +30,10 @@
 
 ### Design references and interface clarity
 
+- Start with the simplest interface that lets users complete the most common tasks. Show the information and controls they need by default. Add complexity when an explicit requirement or the task calls for it.
+- Make the current task and primary action easy to identify. Put frequently used actions where users naturally look, and use labels that make the outcome clear. Reduce the steps and decisions needed to complete common tasks. Keep necessary confirmation for actions with significant consequences.
+- Provide sensible defaults for common tasks. Offer additional controls or customization through advanced options, settings, or a dedicated entry point when users need them.
+- Compare best practices from similar applications and use the pattern that best fits the user's task, platform, and project conventions as the basis for the primary recommendation. Consult the [app design cases](#app-design-cases) when relevant.
 - Consult current official guidance when designing or revising visuals, layouts, interactions, motion, and accessibility. Prefer patterns that fit the task and the project's visual and interaction conventions.
   - Within the project's conventions, prefer Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) and [Design Resources](https://developer.apple.com/design/resources/) as references for the full design system.
     - **Visual design and design language.** Study composition, grids, visual hierarchy, [typography](https://developer.apple.com/design/human-interface-guidelines/typography), [color](https://developer.apple.com/design/human-interface-guidelines/color), icons, imagery, and [materials](https://developer.apple.com/design/human-interface-guidelines/materials). Choose a coherent treatment across screens.
@@ -42,9 +46,8 @@
   - Google [Android Design](https://developer.android.com/design/ui/mobile) and [Material Design](https://m3.material.io/).
   - Microsoft [Fluent Design](https://fluent2.microsoft.design/) and [Fluent UI](https://fluent2.microsoft.design/components/web/react).
 - For dashboards, monitoring views, and control interfaces, keep key status in a consistent, easy-to-scan location. Group related information with spacing, and keep readings legible over changing backgrounds such as maps and video.
-- Keep frequent actions easy to reach and separate high-impact commands from areas used for frequent clicks or taps. Show when a command has been sent, is running, succeeds, or fails. Flag stale data and lost connections when they affect the operator's view.
-- Consult the [app design cases](#app-design-cases) when a relevant app or interface can inform the task.
-- Make the current task and primary action easy to identify. Use clear labels and show what the user can do next in loading, empty, error, and success states where relevant.
+- Separate high-impact commands from areas used for frequent clicks or taps. Show when a command has been sent, is running, succeeds, or fails. Flag stale data and lost connections when they affect the operator's view.
+- Show what the user can do next in loading, empty, error, and success states where relevant.
 - Preserve the user's selection, browsing position, or task progress when opening details or secondary actions and when returning to the main view.
 - Where users both look for known items and explore unfamiliar ones, offer direct search and a browsable structure such as categories, collections, or recommendations.
 - Translate visual roles such as primary and secondary text, surfaces, primary actions, selection, dividers, overlays, and status into the project's semantic design tokens. Reuse shared scales for typography, spacing, corner radii, elevation, and motion. Define missing tokens in the project's shared theme or token source when needed.
@@ -121,6 +124,10 @@ Add new examples under the closest section. Record the app and platform, the pat
 
 ### 设计参考与界面清晰度
 
+- 从能完成最常见任务的最简单界面开始。默认展示这些任务需要的信息和操作。明确需求或任务本身需要时，再增加复杂度。
+- 让用户一眼看清当前任务和主要操作。把高频操作放在用户自然会找的位置，用能说明结果的标签。减少完成常见任务所需的步骤和判断，保留影响较大的操作所需的确认。
+- 为常见任务提供合理的默认值。用户需要更多控制或自定义时，通过进阶选项、设置或独立入口提供。
+- 比较相似应用场景中的最佳实践，选出最符合用户任务、使用平台和项目约定的做法，作为首选推荐方案的依据。适用时查阅[应用设计案例](#应用设计案例)。
 - 新建或修改视觉、布局、交互、动效和无障碍设计时，查阅当前官方指南。优先采用符合用户任务和项目既有视觉及交互约定的做法。
   - 在项目既有约定内，优先把 Apple 的 [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) 和 [Design Resources](https://developer.apple.com/design/resources/) 作为整套设计体系的参考。
     - **平面视觉与设计语言。** 研究构图、网格、视觉层级、[字体排版](https://developer.apple.com/design/human-interface-guidelines/typography)、[色彩](https://developer.apple.com/design/human-interface-guidelines/color)、图标、图像和[材质](https://developer.apple.com/design/human-interface-guidelines/materials)，让各个页面的视觉处理一致。
@@ -133,9 +140,8 @@ Add new examples under the closest section. Record the app and platform, the pat
   - Google 的 [Android Design](https://developer.android.com/design/ui/mobile) 和 [Material Design](https://m3.material.io/)。
   - Microsoft 的 [Fluent Design](https://fluent2.microsoft.design/) 和 [Fluent UI](https://fluent2.microsoft.design/components/web/react)。
 - 设计仪表盘、监控页和控制台时，把关键状态放在固定、容易扫读的位置。用留白组织相关信息，在地图或视频等不断变化的背景上也要让读数清楚可辨。
-- 让高频操作易达，把影响大的指令与高频点击或触控区域拉开距离。清楚显示指令已发出、执行中、成功或失败。数据过期或连接中断影响当前视图时，明确提示。
-- 有相关 App 或界面可以借鉴时，按场景查阅[应用设计案例](#应用设计案例)。
-- 让用户容易辨认当前任务和主要操作。使用清楚的标签，在适用的加载、空白、错误和成功状态下说明接下来能做什么。
+- 把影响大的指令与高频点击或触控区域拉开距离。清楚显示指令已发出、执行中、成功或失败。数据过期或连接中断影响当前视图时，明确提示。
+- 在适用的加载、空白、错误和成功状态下说明用户接下来能做什么。
 - 打开详情或次要操作，以及返回主界面时，保留用户的选中项、浏览位置或任务进度。
 - 用户既会查找已知目标、也会探索未知内容时，同时提供直接搜索和可浏览的结构，例如分类、合集或推荐。
 - 把主次文字、背景层、主要操作、选中状态、分隔线、浮层和状态等视觉角色映射到项目的语义设计 token。复用字体、间距、圆角、层级和动效的共用尺度。需要新增时，在项目统一的主题或 token 来源中定义。
