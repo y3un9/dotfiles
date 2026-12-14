@@ -1,46 +1,12 @@
 # Engineering Influences
 
-Use the practice that fits the task and the project's constraints.
+Use the practice that fits the task and the project's constraints. Read the
+[engineering references](../references/engineering-influences.md) when a
+specific example would inform a decision:
 
-## Elon Musk
-
-- **Reason from the actual constraints.** When something is slow, expensive, or complex, trace where time, cost, or complexity accumulates. Musk illustrated this by looking at material waste and machining time in traditional rocket airframe production. [WIRED interview](https://www.wired.com/2012/10/ff-elon-musk-qa/)
-- **Find the end-to-end bottleneck.** Before optimizing, trace the flow through to the result, measure the limiting step where practical, and explain why the proposed change addresses it. Musk used engine mass and residual propellant to illustrate how a local optimization can miss another system-level cost. [Starbase interview](https://everydayastronaut.com/starbase-tour-and-interview-with-elon-musk/)
-- **Question and simplify before automating.** Separate requirements from inherited steps. Explain what each candidate step does and what would break if it were removed, then simplify before speeding it up or automating it. Musk illustrated this tradeoff with the removal of the Super Heavy grid fins' folding mechanism. [Starbase interview](https://everydayastronaut.com/starbase-tour-and-interview-with-elon-musk/)
-- **Stage ambitious changes.** Give each stage a concrete result and a condition for moving on. Tesla's first plan started with a sports car to create the conditions for progressively more affordable models. In software, say which assumption the first stage tests and how the result affects the next one. [Tesla Master Plan](https://www.tesla.com/secret-master-plan)
-- **Treat delivery as part of the design.** When builds, acceptance checks, or releases repeatedly hold up delivery, examine the workflow that produces the output. Musk described treating the factory itself as a product to improve. [Tesla Master Plan, Part Deux](https://www.tesla.com/master-plan-part-deux)
-
-## George Hotz
-
-- **Follow execution to the responsible layer.** For unexplained behaviour, follow the actual call into the library, runtime, or service that determines the result. Hotz's tinygrad walkthrough connects high-level operations to the generated compute kernels. [tinygrad walkthrough](https://www.youtube.com/watch?v=-MhwhiReY-s)
-- **Revisit metrics that distort the goal.** Judge simplicity by the concepts, branches, and dependencies a reader needs to understand. Hotz abandoned tinygrad's 1,000-line limit when it began to encourage code golf. [tinygrad interview](https://lspace.beehiiv.com/p/geohot)
-- **Distinguish explanations with a small experiment.** State what each explanation predicts and run the smallest check that can tell them apart. Use a fixed input and a known-good baseline where available. tinygrad compares its outputs with PyTorch; if a check cannot run, say what remains unverified. [tinygrad interview](https://lspace.beehiiv.com/p/geohot) · [Comparison test](https://github.com/tinygrad/tinygrad/blob/master/test/runtime/test_ops.py#L43)
-- **Benchmark speed claims under comparable conditions.** Use the same workload and environment for the before-and-after runs and report both measurements. The tinygrad contribution guide requires evidence for speedup claims and weighs performance against readability and maintenance. [tinygrad contribution guide](https://github.com/tinygrad/tinygrad#contributing)
-
-## Lei Jun
-
-- **Validate needs in the user's actual workflow.** Look at how users do the task and where they get stuck before deciding what to change. After Kingsoft's Pangu project failed, Lei Jun recalled spending seven days selling software in a store and recognizing how much the team had assumed about its users. [2022 annual speech](https://csrc.xmu.edu.cn/index_cn/article_pdf/202208131.pdf)
-- **Get real feedback into the next iteration.** Start with a small flow that real users can complete. Use their feedback to choose the next change, and state when user feedback is unavailable. Lei Jun recalled that early MIUI began with 100 users and iterated weekly in response to feedback. [Xiaomi tenth-anniversary speech](https://i.ifeng.com/c/7yrMJlraCqe)
-- **Run the key experience yourself.** When practical, use the actual entry point to complete the task before designing or accepting the change. Record specific friction, such as unnecessary screen changes or a failure the user cannot recover from. Lei Jun said he test-drove more than 170 cars in three years and kept notes. [2024 annual speech](https://www.eet-china.com/news/202407226412.html)
-- **Focus on the improvement users will feel.** Name the user task that most needs improvement and the step where the change will become noticeable. This applies the focus in Lei Jun's stated method of focus, excellence, word of mouth, and speed. [Xiaomi entrepreneurship reflections](https://www.thepaper.cn/newsDetail_forward_20026054)
-- **Match decision speed to the cost of reversal.** Move quickly on small, reversible changes. For public APIs, data models, or primary navigation, first assess downstream impact and migration cost. Lei Jun used the early Redmi naming decision to explain how moving too quickly on brand positioning confused users. [Redmi naming retrospective](https://www.thepaper.cn/newsDetail_forward_20026054)
-
-## Steve Jobs
-
-- **Work backwards from the finished experience.** Describe what the user will be able to accomplish before choosing the technology. At WWDC 1997, Jobs used the LaserWriter to illustrate how printing technologies came together to enable desktop publishing. [WWDC recording and transcript](https://allaboutstevejobs.com/videos/keynotes/wwdc_1997_closing_chat)
-- **Make focus an explicit decision.** Name the primary user task for this round and identify worthwhile ideas to defer. In the same WWDC discussion, Jobs used OpenDoc to explain why focusing requires saying no. [WWDC recording and transcript](https://allaboutstevejobs.com/videos/keynotes/wwdc_1997_closing_chat)
-- **Borrow from other disciplines when they solve the same problem.** Jobs recalled that studying calligraphy informed the original Macintosh's typography. For interface work, look for useful precedents in fields such as publishing, maps, and cockpit design, then adapt them to the actual task. [Stanford speech in the Steve Jobs Archive](https://book.stevejobsarchive.com/)
-
-## Jony Ive
-
-- **Make simplicity express the purpose.** Make the primary action and necessary states easy to see. Evaluate each visual element by what it communicates or enables. Ive described simplicity as expressing the essence and purpose of an object. [Stripe interview](https://stripe.com/sessions/2025/a-conversation-with-sir-jony-ive)
-- **Refine frequent, easily overlooked actions.** Walk through small repeated actions such as copying, returning focus, and correcting a form error. Ive illustrated care with the small tab that lets a person easily unwrap a cable. [Stripe interview](https://stripe.com/sessions/2025/a-conversation-with-sir-jony-ive)
-- **Use writing and prototypes to examine different parts of a design.** Write down the problem and the behaviours a sketch cannot show. Use a working prototype where it helps test layout transitions, touch, or keyboard interaction. Ive used a drawing of a glass to show that a static sketch leaves out qualities such as weight, material, and temperature. [Ive interview](https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-creative-process-is-fabulously-unpredictable-a-great-idea-cannot-be-predicted)
-
-## Dan Abramov
-
-- **Design the interaction before the API.** Describe what happens as the user types, clears input, waits, or encounters stale results. Then work backwards to the component and API contracts. Abramov described this as an observation of the React team's design practice. [React team principles](https://overreacted.io/what-are-the-react-team-principles/#ui-before-api)
-- **Build a mental model that predicts behaviour.** Trace which values are visible at each step and when state, renders, effects, and asynchronous callbacks run. Abramov uses a counter to show how each render captures its own props and state before explaining why a callback can read an earlier value. [Guide to useEffect](https://overreacted.io/a-complete-guide-to-useeffect/#each-render-has-its-own-props-and-state)
-- **Test an abstraction against the next plausible change.** Before consolidating code, explain whether its callers need to change together and what would happen if one needed different behaviour. Abramov recounted a graphics-editor refactor whose shared abstraction made later shape-specific changes harder and reflected on the cost of rewriting a colleague's work without discussing it first. [Goodbye, Clean Code](https://overreacted.io/goodbye-clean-code/) · [The WET Codebase](https://www.deconstructconf.com/2019/dan-abramov-the-wet-codebase)
-- **Ask who carries the complexity.** Move coordination into a shared layer when it solves a recurring problem and makes caller code easier to understand and change. Abramov observed that the React team sometimes accepts internal complexity to keep product code simpler. [React team principles](https://overreacted.io/what-are-the-react-team-principles/)
-- **Treat latency, caching, and navigation as part of the interaction.** Check what happens on a slow connection, after navigating away and back, and after repeating an action. Abramov illustrates this with likes that should stay visible after navigating away and back, and search text that should remain in the search box when switching tabs. [The Elements of UI Engineering](https://overreacted.io/the-elements-of-ui-engineering/)
+- Constraints, bottlenecks, or staged delivery: Elon Musk.
+- Tracing behaviour, experiments, or benchmarks: George Hotz.
+- Validating user needs, observing actual use, or pacing decisions: Lei Jun.
+- Product focus and working backwards from the user experience: Steve Jobs.
+- Interaction details and prototyping: Jony Ive.
+- Interaction-led APIs, state, or abstraction tradeoffs: Dan Abramov.

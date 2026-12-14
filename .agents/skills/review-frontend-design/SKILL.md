@@ -10,4 +10,10 @@ description: Evaluate a web interface or proposed UI change for usability, respo
 3. Check the affected layouts using the project's breakpoints and browser targets. Consider touch, keyboard navigation, visible focus, accessible names, and contrast. Report which flows were tested in a browser or on a device and which were assessed only from source or design.
 4. Prioritize findings by their impact on task completion. Identify the screen or component, explain what happens to the user, recommend a change that fits project conventions, and describe how to verify it. Use relevant design precedents from the project's guidance when they clarify a choice.
 
+When a comparable product would help resolve a design choice, read the relevant
+section of [app design cases](references/app-design-cases.md). Choose a case
+with similar user tasks, screen size, or input method. Explain what carries
+over and what needs adapting. For a focused fix with an established project
+pattern, the existing page and components are usually enough.
+
 When the user asks for a review, report findings. Follow the normal plan and edit workflow for implementation.

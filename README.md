@@ -11,6 +11,7 @@ in one place.
 ├── .agents/skills/                  # Shared agent skills
 ├── .claude/
 │   ├── CLAUDE.md                    # Claude Code instructions and rule imports
+│   ├── references/                  # Engineering examples read when relevant
 │   └── rules/                       # Shared agent rules
 ├── .cursor/rules/claude-rules.mdc    # Cursor entry point for the shared rules
 ├── AGENTS.md                        # Repository instructions for coding agents
@@ -43,17 +44,17 @@ because it sets the global Git identity. Review
 `scripts/macos_zsh_to_bash.sh` before running it because it changes the login
 shell.
 
-## Sync global agent rules and skills
+## Sync global agent rules, references, and skills
 
 From the dotfiles checkout on macOS or WSL, run this block to update your
-global rules and skills together:
+global rules, references, and skills together:
 
 ```bash
 (
   set -e
   sync_flags=-avi
   mkdir -p "$HOME/.claude/skills" "$HOME/.agents/skills"
-  rsync "$sync_flags" --checksum .claude/CLAUDE.md .claude/rules "$HOME/.claude/"
+  rsync "$sync_flags" --checksum .claude/CLAUDE.md .claude/rules .claude/references "$HOME/.claude/"
   rsync "$sync_flags" --checksum .agents/skills/ "$HOME/.claude/skills/"
   rsync "$sync_flags" --checksum .agents/skills/ "$HOME/.agents/skills/"
 )
