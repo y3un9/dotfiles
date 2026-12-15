@@ -16,7 +16,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 - Cite the smallest relevant code when it supports the answer; skip it otherwise.
 - No closing pleasantries.
 - Mark what is verified, inferred, or unknown. Never state a guess as fact.
-- After answering, suggest one short, context-specific question, check, or action when it would help. For a delivery report, follow the existing next-step rule.
+- After answering, suggest one short, context-specific question, check, or action when it would help. Before sending, check its value against the current result and earlier suggestions. For a delivery report, follow the existing next-step rule.
 
 ## language-policy
 

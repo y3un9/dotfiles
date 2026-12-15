@@ -94,6 +94,8 @@ Recommend one concrete action and explain why it matters. For example,
 entry without reloading.” A targeted verification or Git action can be the
 recommendation when it serves a specific goal. The user decides whether to
 stage, commit, pause, or continue. If there is no concrete follow-up, say so.
+Place routine reminders such as syncing edited skills in the handoff body,
+and use the final line for the next substantive action.
 
 **Example with a pre-existing local edit**
 
