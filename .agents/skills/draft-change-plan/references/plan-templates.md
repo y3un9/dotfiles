@@ -33,6 +33,14 @@
 [Ask the user to choose an approach]
 ```
 
+**Example for a persisted data format change**
+
+| Stage | Plan and verification |
+| --- | --- |
+| Compatibility | Deploy a reader that accepts both JSON formats while writers still produce the old format. Verify both readers can consume the data during the rollout. |
+| Cutover and retry | Switch writers only after all readers are compatible. Convert via a temporary file and replace the original atomically. Simulate interruption before replacement and rerun to check that records are preserved and the conversion is safe to retry. |
+| Rollback | If deployed readers fail, stop new-format writes. Keep the compatible reader in service, or convert the current data to the old format where conversion preserves the records and fields needed for recovery. Check records written after cutover and run the old reader and writer before restoring the old version. |
+
 ## Delivery report
 
 Start both paths from the same trigger for a change in behaviour or workflow.
