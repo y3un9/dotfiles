@@ -45,7 +45,8 @@ After   [Trigger] → [Implemented path] → [Result]
 ```
 
 Compare actual files with the task-start Git baseline, including newly
-created files. Name or link the real file in each row.
+created files. Use the literal filename or repository-relative path as the
+link label when a link is available. Use the same fields for a single file.
 
 | File | Status | Additions / deletions | What changed |
 | --- | --- | ---: | --- |
@@ -55,3 +56,18 @@ List any pre-existing changes separately. Call out planned files that were
 missed and actual changes outside the plan. Mark counts or attribution
 unavailable when they cannot be established. Report the verification results
 and which paths remain unverified.
+
+**Example with a pre-existing local edit**
+
+```markdown
+| File | Status | Additions / deletions | What changed |
+| --- | --- | ---: | --- |
+| [leave.py](leave.py) | Modified | +5 / −1 | Reject blank reasons before saving a request. |
+| [tests/test_leave.py](tests/test_leave.py) | Added | +12 / −0 | Cover invalid reasons and confirm that failed submissions save no record. |
+
+Pre-existing work preserved in this example is the local edit to
+[README.md](README.md).
+```
+
+If the task also changes a file with pre-existing edits, identify the
+overlap and count only the task's changes where they can be attributed.

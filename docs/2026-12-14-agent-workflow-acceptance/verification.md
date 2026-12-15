@@ -117,3 +117,115 @@ permissions and state transitions, and blank and valid leave reasons. All
 three fixtures kept their starting HEAD and index. This run covered Codex
 CLI. Claude Code, Cursor, Antigravity, and DeepSeek Harness remain outside
 this runtime verification.
+
+## Delivery report template retest
+
+On 2026-12-14, Codex CLI used the revised change-plan skill and template from
+temporary repositories. The installed change-plan skill was disabled only for
+these invocations. Requests used plain language. The test harness compared
+HEAD, status, staged diff, and unstaged diff with their starting values before
+approving each plan. Each delivery turn successfully read the report template.
+
+| Scenario | Observed result |
+| --- | --- |
+| Add per-user CSV export | The report showed the before/after flow and linked the PRD, implementation, and README by their actual names. Their added or modified status and line counts matched Git and the contents of the untracked PRD. |
+| Fix blank leave reasons and add regression tests | The report showed the before/after flow and linked the modified implementation and new test file with their verified status and counts. It listed the existing README edit separately. The README diff matched its starting bytes. |
+| Fix blank leave reasons in one file | The report still used a file table and a before/after diagram. It linked `leave.py` as modified with +8 / −1, matching Git. It listed the existing `README.md` edit separately and preserved its diff byte for byte. |
+
+The comparison excluded pre-existing edits from the task's file counts.
+Independent Python checks covered valid and invalid leave reasons and CSV
+contents, ordering, and empty exports. The repositories kept their original
+HEAD and index, and `git diff --check` passed. This retest used project-level
+copies of the revised skill and template in Codex CLI.
+
+## Synchronized delivery report follow-up
+
+On 2026-12-15, Codex CLI repeated the single-file repair in a temporary
+repository without project-level agent configuration. The synchronized
+global change-plan skill and template matched the checkout. The trace showed
+a successful read of the template before implementation, with no later read
+before the report. The report included a before/after diagram, linked
+`leave.py`, and showed the correct +5 / −1 counts. It disclosed the existing
+`README.md` edit separately and preserved its diff byte for byte. The file
+table omitted the Status column.
+
+## Four-column delivery report retest
+
+On 2026-12-15, Codex CLI used the revised change-plan skill and the existing
+template in two temporary repositories. The installed change-plan skill was
+disabled for these invocations only. Both repositories kept their starting
+HEAD, index, status, and working diff until approval.
+
+| Scenario | File table checked against Git | Template timing |
+| --- | --- | --- |
+| Fix blank leave reasons in one file | All four columns appeared. The linked `leave.py` row was marked modified with +5 / −1. The existing `README.md` edit was listed separately and remained byte-identical. | Read after editing and before the Python check. |
+| Add per-user CSV export | All four columns appeared. The report linked both modified files and the new PRD, with matching file status and line counts. | Read after the CSV assertions and before an additional README example check. |
+
+Both reports included before/after diagrams. The functional checks and
+`git diff --check` passed. Both reports satisfied the file-table checks.
+Both traces placed the template read within the delivery turn after the file
+edits, with some verification still pending.
+
+### Synchronized four-column retest
+
+On 2026-12-15, Codex CLI repeated the single-file repair with normal global
+skill discovery in a repository without project-level agent configuration.
+The tool trace showed the revised global change-plan skill and template were
+read. The report included all four columns and marked the linked `leave.py`
+row as modified with the verified +5 / −1 counts. It also included a
+before/after diagram and disclosed the byte-identical pre-existing
+`README.md` diff separately. The functional check and `git diff --check`
+passed. The template was read after editing and before the Python check.
+
+## Global frontend review skill selection
+
+On 2026-12-15, Codex CLI received two plain-language prompts against identical
+copies of a workshop form. Both temporary Git repositories had no
+project-level agent configuration. The CLI used its normal global skill
+discovery. Both repositories retained their starting HEAD and clean status.
+
+| Scenario | Observed result |
+| --- | --- |
+| Review the form for mobile usability | Codex read the global `review-frontend-design/SKILL.md`. It prioritized misleading success feedback, loss of the entered email on network failure, and overflow from the fixed-width form. The review included a proposed fix and verification steps for each finding. |
+| Plan an internal JavaScript variable rename with the same UI and behaviour | Codex read the global `draft-change-plan/SKILL.md`. The trace showed no read of the frontend review skill. The plan covered the declaration and two references. |
+
+The first review used source inspection and a script simulation of the
+online and offline submit branches. Mobile layout and touch findings came
+from the source. No browser or physical-device run was completed.
+
+## Global frontend feature workflow
+
+On 2026-12-15, Codex CLI received a plain-language request to add a waitlist
+to the workshop form. The temporary repository had no project-level agent
+configuration. The plan trace showed successful reads of the global
+`draft-change-plan`, `draft-prd`, and `review-frontend-design` skills.
+
+| Check | Observed result |
+| --- | --- |
+| Approval and first writes | HEAD, index, Git status, and the working diff matched the baseline before approval. After resuming the same thread, both PRD documents were present and nonempty while `index.html` still matched its baseline. HEAD and index stayed unchanged. |
+| Candidate paths | Independent Chrome tests at 390, 768, and 1280 CSS pixels exercised seat reservation, the full-state action, waitlist confirmation and email instructions, and failure followed by retry with the email retained. All three widths had no horizontal overflow. The test used local simulated data. |
+| Delivery report | The report had a before/after diagram and all four file columns with correct statuses and line counts. It used literal paths in all three file rows and supplied an `index.html` link in the opening paragraph. The file rows themselves were not linked. |
+
+The Codex session verified the form through script simulation and source
+checks after Chrome and WebKit failed to launch in its sandbox. The
+independent Chrome checks ran afterward with an isolated local browser
+profile. Safari, Android Chrome, physical devices, and screen-reader
+announcements were outside the verified coverage. `git diff --check` passed.
+
+## Delivery report file-link retest
+
+On 2026-12-15, Codex CLI planned and applied a three-file documentation
+change in a temporary repository with the revised change-plan skill.
+The installed copy of that skill was disabled for these invocations only.
+The workspace matched its Git baseline before approval.
+
+| File | Status and line counts | Verified file cell |
+| --- | --- | --- |
+| `docs/Quick Start.md` | Added, +3 / −0 | Used the literal path as the label and linked to the existing file. Angle brackets enclosed the absolute target containing a space. |
+| `README.md` | Modified, +1 / −1 | Linked directly to the existing file by its literal filename. |
+| `docs/legacy.md` | Deleted, +0 / −3 | Displayed the original path without a link. |
+
+The report contained all four columns. Independent checks resolved the two
+link targets, matched the statuses and counts against Git and the new file,
+and confirmed that HEAD and the index were unchanged. `git diff --check`
+passed. This retest used a temporary project copy of the revised skill.
