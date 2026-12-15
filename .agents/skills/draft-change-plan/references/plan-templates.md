@@ -41,6 +41,17 @@
 | Cutover and retry | Switch writers only after all readers are compatible. Convert via a temporary file and replace the original atomically. Simulate interruption before replacement and rerun to check that records are preserved and the conversion is safe to retry. |
 | Rollback | If deployed readers fail, stop new-format writes. Keep the compatible reader in service, or convert the current data to the old format where conversion preserves the records and fields needed for recovery. Check records written after cutover and run the old reader and writer before restoring the old version. |
 
+**Example for an API field consumed by a separate frontend repository**
+
+Verify the API and frontend checkouts and branches. Agree on the field's
+type, meaning, and absence behaviour before the two teams develop in parallel.
+
+| Step | Dependency and check |
+| --- | --- |
+| Develop | The API adds an optional delivery estimate. The frontend tests responses with and without the field using the agreed contract. |
+| Release and verify | Check that the old frontend still works with the new API and that the new frontend shows its existing fallback with the old API. Verify the field through the actual API endpoint. |
+| Enable | Enable the estimate in the target environment after the new frontend and API pass a check through the order details page. Keep the fallback usable if either side is rolled back. |
+
 ## Delivery report
 
 Start both paths from the same trigger for a change in behaviour or workflow.
