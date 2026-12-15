@@ -28,7 +28,7 @@
 [Draft plan for the recommended approach]
 - [Likely files or modules, including documents to create or update, and intended changes]
 - [Current workflow and data flow diagram, plus the proposed path where useful]
-- [Verification]
+- [Verification per core PRD criterion, including any required environment or dependency. For work without a PRD, list the relevant checks briefly.]
 
 [Ask the user to choose an approach]
 ```
@@ -56,6 +56,17 @@ List any pre-existing changes separately. Call out planned files that were
 missed and actual changes outside the plan. Mark counts or attribution
 unavailable when they cannot be established. Report the verification results
 and which paths remain unverified.
+
+For PRD-backed work, carry the same criterion labels from the plan into the
+report. In the plan, pair each label with the check you intend to run and
+any dependency. In the report, give the result and evidence or blocker.
+
+| PRD criterion | Result | Evidence or blocker |
+| --- | --- | --- |
+| Keep the email after a failed waitlist submission | Passed | A browser test triggered the failure and confirmed the email remained available for retry. |
+| Deliver a real invitation email when a seat opens | Not verified | The local simulation has no mail service or test inbox. |
+
+Use Failed when a check runs and the criterion is not met.
 
 **Example with a pre-existing local edit**
 
