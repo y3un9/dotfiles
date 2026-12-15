@@ -88,5 +88,18 @@ Pre-existing work preserved in this example is the local edit to
 [README.md](README.md).
 ```
 
-If the task also changes a file with pre-existing edits, identify the
-overlap and count only the task's changes where they can be attributed.
+**Example with staged and unstaged edits in the same file**
+
+```markdown
+| File | Status | Additions / deletions | What changed |
+| --- | --- | ---: | --- |
+| [settings.py](settings.py) | Modified | +3 / −1 | Reject a non-positive batch size. |
+
+Pre-existing edits in settings.py are the staged title update and the
+unstaged colour change. The index and both edits were preserved.
+```
+
+The +3 / −1 comes from comparing the final file with its saved working-tree
+contents before this task. The index and HEAD each describe a different
+baseline. If the comparison cannot establish what belongs to the task,
+mark the affected counts or attribution as unavailable.

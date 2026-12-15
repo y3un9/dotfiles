@@ -22,6 +22,7 @@ Once the topic is clear, look for its current PRD, plan, and verification in the
 ## Check the handoff after approval
 
 - Before the first write, record the affected files' Git baseline. If the plan includes a PRD, save or update it first under the repository's documentation conventions. Then work through the approved implementation.
+- If a file you will edit already has staged, unstaged, or untracked content, record its initial Git status and staged diff separately, and save its exact working-tree contents in a temporary location outside the repository before editing it. Preserve the existing edits and index. If changing the affected lines would overwrite existing work, confirm the intended resolution first. For that file, count this task's changes against the saved working copy. If the baseline or attribution is uncertain, mark the affected counts or attribution as unavailable.
 - After implementation and verification, open [references/plan-templates.md](references/plan-templates.md) and read the Delivery report section before drafting the report, even if you read it earlier. Compare the final workspace with the captured baseline and the approved per-file plan.
 - Use a four-column file table in every delivery report with file changes, even for one file. Keep the columns in this order and translate the headings as needed:
   `| File | Status | Additions / deletions | What changed |`
