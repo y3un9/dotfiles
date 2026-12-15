@@ -1,5 +1,7 @@
 # dotfiles
 
+[简体中文](README.zh-CN.md)
+
 Personal configuration for macOS and Windows with WSL. This repository keeps
 shell and editor settings, package lists, setup scripts, and coding agent rules
 in one place.
@@ -58,6 +60,18 @@ can be selected automatically.
 | [research-brief](.agents/skills/research-brief/SKILL.md) | Trace why the order filter returns all orders. Show me the evidence. |
 | [review-frontend-design](.agents/skills/review-frontend-design/SKILL.md) | Review this form on mobile and suggest usability improvements. |
 
+### Everyday requests
+
+- **Plan a feature.** “Add CSV export for orders. Work out the requirements
+  and give me a file-by-file plan before editing.” Review the PRD path and
+  acceptance checks in the plan, then say “Start” to approve the edits.
+- **Investigate a problem.** “Find out why the order list is empty. Give me
+  the cause and evidence.” Add “Then propose a fix” to get a change plan
+  based on the findings.
+- **Resume a topic in a new session.** “Continue the order export work.
+  Check the existing topic docs and tell me what is left.” If the repo has
+  several active topics, name the one you want to continue.
+
 ## Sync global agent rules, references, and skills
 
 From the dotfiles checkout on macOS or WSL, run this block to update your
@@ -83,9 +97,10 @@ preserves extra local rules and skills.
 the repository root. Global instructions for other tools are configured separately.
 
 Claude Code reads the copied rules and the skills in `~/.claude/skills/`.
-Codex, Cursor, Antigravity, and DeepSeek Harness can discover the shared
-skills in `~/.agents/skills/`. Start a new session and ask for a commit
-message in plain language to check automatic skill selection.
+`~/.agents/skills/` is shared by [Codex](https://learn.chatgpt.com/docs/build-skills),
+[Cursor locally](https://cursor.com/docs/skills),
+[Antigravity App and CLI](https://antigravity.google/docs/skills/), and
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-filesystem/README.md).
 
 To look for obsolete Claude rules, preview deletions only inside the rules
 directory with `rsync -avin --checksum --delete .claude/rules/ "$HOME/.claude/rules/"`.
