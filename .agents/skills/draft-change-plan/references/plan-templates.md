@@ -87,8 +87,8 @@ any dependency. In the report, give the result and evidence or blocker.
 
 Use Failed when a check runs and the criterion is not met.
 
-After verification results and blockers, add one clearly labelled
-**Suggested next step** before any commit messages.
+End the reply with one clearly labelled **Suggested next step**, after
+all other sections and any commit messages.
 Recommend one concrete action and explain why it matters. For example,
 “Refresh export history after a successful export so users can see the new
 entry without reloading.” A targeted verification or Git action can be the

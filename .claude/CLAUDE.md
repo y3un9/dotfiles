@@ -60,7 +60,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 - Copying a pattern into something new is fine; if the target already has its own equivalent (secret, env, config, name), check and use the target's.
 - Map an error's file/line/col to the exact code before fixing. Verify via the path that failed; if impossible say "only syntax-checked, not run".
 - One change to N repos/envs: land in one first, confirm a real run, then roll out; check each target's prerequisites.
-- When done: report how to verify, what is blocked, and one suggested next step.
+- On delivery, report how to verify and what is blocked. End the reply with one suggested next step after any commit messages.
 
 ## concept-explainer
 

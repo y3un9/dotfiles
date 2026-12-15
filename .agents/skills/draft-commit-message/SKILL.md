@@ -12,6 +12,8 @@ Draft text only. A commit message request does not authorize staging, committing
 3. Choose a subject that covers the common intent. For mixed changes, use the most significant applicable type and omit the scope when it would be misleading. In the detailed body, use separate bullets for distinct changes and explain why they matter.
 4. Give one detailed and one short message per repository, in that order, in separate code blocks. Use the same subject for both. The detailed version includes the body. The short version has just the subject and trailer, separated by a blank line.
 
+When the messages accompany a delivery report, end the entire reply after both versions with one **Suggested next step**. Reuse the report's suggestion if present. Otherwise, provide one concrete follow-up grounded in what changed or was verified, or state that no concrete follow-up was identified. A standalone request for commit messages ends with the requested messages.
+
 Use the harness-prescribed co-author trailer if one exists. Otherwise use the identity of the agent that did the work. For Claude, use `Co-Authored-By: Claude <actual model> <noreply@anthropic.com>`. For Codex, use `Co-Authored-By: Codex <noreply@openai.com>`. Use a configured identity on other clients. If the identity is unavailable, ask or mark it as pending instead of inventing one.
 
 Use the Git convention `Revert "<original subject>"` for reverts and explain why in the detailed body. Mark breaking changes with `!` after the type or scope and include a `BREAKING CHANGE:` footer in the detailed message describing the migration.
