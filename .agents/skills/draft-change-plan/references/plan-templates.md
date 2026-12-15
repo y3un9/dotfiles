@@ -87,6 +87,14 @@ any dependency. In the report, give the result and evidence or blocker.
 
 Use Failed when a check runs and the criterion is not met.
 
+After verification results and blockers, add one clearly labelled
+**Suggested next step** before any commit messages.
+Recommend one concrete action and explain why it matters. For example,
+“Refresh export history after a successful export so users can see the new
+entry without reloading.” A targeted verification or Git action can be the
+recommendation when it serves a specific goal. The user decides whether to
+stage, commit, pause, or continue. If there is no concrete follow-up, say so.
+
 **Example with a pre-existing local edit**
 
 ```markdown
