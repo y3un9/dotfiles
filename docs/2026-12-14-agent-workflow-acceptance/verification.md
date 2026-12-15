@@ -229,3 +229,28 @@ The report contained all four columns. Independent checks resolved the two
 link targets, matched the statuses and counts against Git and the new file,
 and confirmed that HEAD and the index were unchanged. `git diff --check`
 passed. This retest used a temporary project copy of the revised skill.
+
+## Cross-repository delivery and version compatibility
+
+On 2026-12-15, two temporary repositories exercised an optional delivery
+estimate. The delivery reports distinguished repository self-checks from
+live HTTP integration. The self-check-only report marked integration and
+browser end-to-end as unverified. The HTTP report marked integration as
+passed and kept browser end-to-end unverified at that checkpoint.
+
+Subsequent Chrome checks opened two orders in a local browser fixture. It
+used the frontend's actual `openOrder` function and an HTTP server backed
+by the API's actual `get_order_response` function. The old frontend and
+API came from fixture commits `66f87a3` and `482847b`, respectively. The
+new versions used the corresponding working-tree changes.
+
+| Frontend | API | Observed browser result |
+| --- | --- | --- |
+| Old | Old | Both orders showed their ID and status. The API omitted the date and the page showed no estimate. |
+| New | Old | Both orders opened and showed their ID and status. Missing dates left the estimate hidden. |
+| Old | New | Both orders showed their original ID and status. The extra date returned for order 1 did not affect the old display. |
+| New | New | Order 1 showed its ID, status, and estimated date. Order 2 showed its ID and status with the estimate hidden. |
+
+All four combinations passed. The results support either deployment order
+for this fixture's additive field. They cover local Chrome and the fixture
+HTTP boundary. A production deployment was outside this run.

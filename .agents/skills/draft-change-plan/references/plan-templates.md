@@ -87,6 +87,17 @@ any dependency. In the report, give the result and evidence or blocker.
 
 Use Failed when a check runs and the criterion is not met.
 
+For cross-repository delivery, record the evidence separately for each
+verification level. This example uses the updated frontend and API working
+trees in a local environment.
+
+| Verification | Result | Evidence or blocker |
+| --- | --- | --- |
+| Frontend self-check | Passed | The component rendered the estimate and the missing-field fallback from fixture responses. |
+| API self-check | Passed | The response test covered an order with an estimate and one without it. |
+| Frontend–API integration | Passed | The frontend client requested the order from the local HTTP server and consumed the returned estimate. |
+| End-to-end order details | Not verified | A browser run from opening order details to seeing the estimate is still pending. |
+
 End the reply with one clearly labelled **Suggested next step**, after
 all other sections and any commit messages.
 Recommend one concrete action and explain why it matters. For example,
