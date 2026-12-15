@@ -111,6 +111,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 ## documentation
 
 - Prefer Markdown and update the existing source for current behaviour. When a new topic needs a home, use a dated topic folder by default. Include material documentation updates in the plan and completion checks.
+- When resuming a topic, read its existing records, check them against the current code and Git state, and continue in the same documentation location.
 
 ## engineering-influences
 

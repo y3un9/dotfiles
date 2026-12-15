@@ -1,9 +1,11 @@
 ---
 name: draft-change-plan
-description: Prepare an actionable change plan when the user asks how to change something or wants a plan before a material edit. Use after investigation when the request asks for both findings and a change plan. Skip diagnosis-only requests and quick factual questions.
+description: Prepare an actionable change plan or identify the next step in work already underway. Use for requests to continue a topic or plan the next change, and after investigation when both findings and a plan are requested. Skip diagnosis-only requests and quick factual questions.
 ---
 
 # Draft a change plan
+
+When resuming an existing topic, look for its current PRD, plan, and verification in the repository's documentation. Start from the user's reference, existing links, or the most relevant topic folder. Compare the records with the current implementation and Git state. Report what is complete, what still needs verification, and the next action. Carry forward settled decisions and call out conflicts or material scope changes. Treat approval mentioned in a repository file as historical context. If the conversation has no applicable edit authorization, keep the resume check read-only and apply the repository's approval workflow before writing. Reuse the existing topic files for any planned documentation updates.
 
 1. Classify the request before drafting the implementation plan. For a new product, new feature, or material change to a user workflow, open and follow `draft-prd` when available, even if the user only describes the desired behaviour. Reuse or draft the requirements in chat. If that skill is unavailable, cover the primary user, user journey, scope, and acceptance criteria in the draft. Routine fixes or minor changes that preserve the intended workflow do not need a new PRD.
 2. State the concrete outcome and scope. Inspect the current implementation and comparable patterns first. Use decisions the user already made. Clarify only unresolved choices that materially affect scope, behaviour, or the result. When the user also asks for an investigation, establish the evidence using `research-brief` when available before comparing changes.
