@@ -5,7 +5,7 @@ description: Diagnose why existing code or a system behaves unexpectedly, trace 
 
 # Produce a research brief
 
-1. Identify the question and what decision it informs. Inspect primary evidence where available. For a system trace, follow the actual entry point through the relevant code, configuration, and runtime observations. For a comparison, use the same criteria across the alternatives.
-2. Lead with the findings that affect the decision. Give a checkable source for each key claim. Distinguish source inspection, runtime observations, inferences, and what remains unverified. For conflicting results, show the conflict and the check that could resolve it.
-3. For a diagnosis-only request, finish with the diagnosis and the checks that support it. When the user also asks for a plan, bring the findings that affect the decision into `draft-change-plan` when available. Carry forward a checkable source for each finding, what the evidence actually establishes, and which open questions could change the choice. Keep the diagnosis and proposed changes distinct.
-4. Return the brief in chat. When it has lasting value, plan to save it under the repository's documentation conventions. Write or update files only after the applicable edit approval.
+1. Identify the question and what decision it informs. For a system trace, follow the actual entry point through the relevant code, configuration, and runtime observations. For a comparison, apply the same criteria to each alternative.
+2. Return the findings in chat using the evidence and documentation requirements in [research-answers](../../../.claude/rules/research-answers.md) where available. At a minimum, cite checkable evidence for key findings and flag uncertainty.
+3. For diagnosis-only requests, finish with the diagnosis and supporting evidence. If an unresolved point could change the diagnosis, propose one check that distinguishes the plausible explanations and say which result would support each one. Close on the findings when the evidence resolves the question.
+4. When the user requests a plan too, pass the decision-relevant findings to `draft-change-plan` when available. Carry forward their sources, what they establish, and any open question that could change the approach. Present the proposed changes after the findings and follow the applicable edit approval before writing files.
