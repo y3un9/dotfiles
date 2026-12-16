@@ -33,6 +33,21 @@
 [Ask the user to choose an approach]
 ```
 
+For material decisions, consider a proven approach from a comparable
+context, an adaptation from another context, and a new approach with a clear
+benefit. Use only options with meaningful differences and explain what
+evidence would resolve an unverified rating.
+
+For behaviour changes, show the current flow from the real trigger with
+actors, handoffs, key inputs and outputs, state changes, and relevant
+branches. Cite the source and distinguish runtime checks, source
+inspection, and inference. Show the proposed flow from the same trigger
+when it clarifies the decision.
+
+| Repository | File | Planned change |
+| --- | --- | --- |
+| [Repository] | [Path] | [What will change, why, and how to verify it] |
+
 **Example for a persisted data format change**
 
 | Stage | Plan and verification |
@@ -55,6 +70,9 @@ type, meaning, and absence behaviour before the two teams develop in parallel.
 ## Delivery report
 
 Start both paths from the same trigger for a change in behaviour or workflow.
+Reuse the current flow from the plan when possible. Show changed inputs,
+outputs, records, and recovery branches. If the previous path is unknown,
+state that in the before view. Identify the paths actually verified.
 Use Mermaid when supported, or a small fenced text diagram:
 
 ```text
@@ -64,17 +82,22 @@ After   [Trigger] → [Implemented path] → [Result]
 ```
 
 Compare actual files with the task-start Git baseline, including newly
-created files. Use the literal filename or repository-relative path as the
-link label when a link is available. Use the same fields for a single file.
+created untracked files. Use the same four columns for a single file.
+Give each file an explicit status and link directly to existing files in
+the File cell where links are supported. Use the literal filename or
+repository-relative path as the link label and the absolute filesystem
+path as the target. Wrap targets with spaces in angle brackets. Use plain
+text or inline code for deleted files or unavailable links. Mark line
+counts unavailable for binary files.
 
 | File | Status | Additions / deletions | What changed |
 | --- | --- | ---: | --- |
 | `path/to/file` | Modified | +[n] / −[n] | [Intended change and result] |
 
-List any pre-existing changes separately. Call out planned files that were
-missed and actual changes outside the plan. Mark counts or attribution
-unavailable when they cannot be established. Report the verification results
-and which paths remain unverified.
+List any pre-existing changes separately and flag same-file overlap. Call out
+planned files that were missed and actual changes outside the plan. Mark
+counts or attribution unavailable when they cannot be established. Report the
+verification results and which paths remain unverified.
 
 For PRD-backed work, carry the same criterion labels from the plan into the
 report. In the plan, pair each label with the check you intend to run and
