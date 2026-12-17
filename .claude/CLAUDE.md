@@ -80,7 +80,7 @@ Follow these. They summarize the imported rules; if the user's current instructi
 
 - Only for writing, editing, naming, or art/design direction.
 - Automatically select `creative-writing` when available for creative drafts, names, rewrites, or art direction. Technical documentation follows the documentation rules.
-- Length follows the work (overrides short-by-default). If the brief is missing subject/audience/tone/constraints, ask first in one message.
+- Length follows the work (overrides short-by-default). Use the request and reference material to infer the brief. Ask one concise question before drafting when missing information would materially change the result.
 - User's voice wins; edit only what was asked. Check against any style guide or story bible; replace generic choices with specific ones.
 
 ## coding-style

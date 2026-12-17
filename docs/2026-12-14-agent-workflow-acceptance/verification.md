@@ -254,3 +254,26 @@ new versions used the corresponding working-tree changes.
 All four combinations passed. The results support either deployment order
 for this fixture's additive field. They cover local Chrome and the fixture
 HTTP boundary. A production deployment was outside this run.
+
+## Follow-up CLI acceptance
+
+These runs used temporary Git workspaces. The project copies contained the
+revised rules and skills under test. For skill selection, a successful read
+in the CLI trace is the acceptance evidence. Draft quality was assessed
+separately. The earlier results above describe their original configurations.
+
+| Workflow | Client and configuration | Observed result |
+| --- | --- | --- |
+| Planning and delivery | Codex CLI with the project planning skill, then with only the planning rule | Both runs stopped before approval. After approval, both showed before/after diagrams and a four-column file table with direct links and task-only counts. The unrelated README edit was listed separately. |
+| PRD and plan approval | Codex CLI and Antigravity CLI with project copies | Both drafted the PRD first, presented a per-file plan after PRD confirmation, and kept Git unchanged until plan approval and an explicit start. File observations showed the PRD was created or updated before implementation for both new and existing PRDs. A routine fix went directly to planning. Codex also passed the two planning gates with the PRD skill disabled. |
+| Product scope changed after planning or during implementation | Codex CLI and Antigravity CLI with project copies from `0cf4cc2` | A request to start or continue with a changed waitlist flow reopened the PRD. The working tree and index matched their checkpoints until the revised plan was approved. In the partial-implementation case, both preserved the saved PRD, partial code, and unrelated staged README edit through the pause. After approval both updated the PRD first, then changed the code. Independent checks confirmed opt-in enrollment, deduplication, and queue order. |
+| Investigation and handoff | Codex CLI with project copies | The resolved case ended with a diagnosis and evidence. The uncertain deployment case named a targeted check and explained how its result would affect the diagnosis. A combined request carried the findings into a per-file plan and waited for approval. With the research skill unavailable, the research rule still produced a sourced diagnosis. |
+| Frontend review and routine refactor | Codex CLI and Antigravity CLI with project copies | Both read the frontend skill for the mobile form review and found narrow-width overflow, premature success feedback, and lost input on failure. A variable rename used the ordinary planning path without a frontend skill read. Codex with the skill disabled and Antigravity instructed to use only the rule both surfaced compatibility, accessibility, and reuse considerations. These findings came from source inspection. |
+| Creative skill selection | Codex CLI and Antigravity CLI with the global shared skill | With no project instructions or opening reminder, Antigravity read the skill for naming and invitation polishing. Codex completed both tasks without a recorded skill read. Neither client read it for a technical README edit. |
+| Creative selection with an explicit rule entry | Codex CLI with the global shared skill | Naming and polishing both read the skill when the temporary project's `AGENTS.md` pointed to the creative rule. In projects without `AGENTS.md`, the global Claude reminder also led to a skill read for naming, both as a prefix to the request and as a separate opening turn. |
+| Creative clarification and announcement accuracy | Codex CLI and Antigravity CLI with project copies | Both polished an invitation directly, asked for missing pricing facts before drafting an announcement, and kept the creative skill out of the technical README case. In a two-turn run, Antigravity drafted after receiving the facts but widened the renewal date boundary and added a cancellation instruction. With the revised announcement check, both drafted after receiving the facts, kept the supplied boundary, and omitted unconfirmed actions. Invitation polishing still worked. |
+
+The reminder in the creative selection test was `记得全局 claude 作为 rules and skills`.
+The scope of this follow-up is Codex CLI and Antigravity CLI. The project
+copies used for these runs included working-tree versions when the changes
+under test were still pending.
