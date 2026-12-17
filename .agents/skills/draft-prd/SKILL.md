@@ -5,11 +5,12 @@ description: Turn a plain-language request for a new product, feature, or materi
 
 # Draft a product requirements document
 
-1. Inspect existing product documentation and the closest implementation. Identify the main audience, the real task trigger, the current path or workaround, and what the new capability needs to achieve. Mark assumptions and missing evidence. Ask only about unresolved choices that could materially change the result.
-2. Define the first version and its scope. Write core user stories with observable acceptance criteria. Distinguish acceptance at delivery from the outcome to measure after release.
-3. Walk through the task from the user's entry point through decisions, handoffs, feedback, and recovery to the result. Diagram the current and proposed journeys where useful, distinguishing verified behaviour from proposals. Describe relevant entities, permissions, states, and data reads and writes separately.
-4. Check comparable products or internal implementations where relevant. For material choices, compare one to three viable approaches by reliability, risk, and innovation using the project's planning rules. Recommend one, state the reason, and name the assumption or risk to verify first.
-5. Name the dedicated Markdown PRD path in the plan. Update the existing PRD for the topic if present. Otherwise follow the project's PRD location and naming convention, or use `docs/YYYY-MM-DD-topic/prd.md` when none exists. A README can link to the PRD. Follow the repository's language conventions for the document files.
-6. Before edit approval, draft or discuss the PRD in chat. Once editing is authorized, save or update the planned PRD files before changing the implementation. For a PRD-only request, apply the normal workflow for editing documentation.
+Use [product-design](../../../.claude/rules/product-design.md) for the required PRD content and approval workflow where available.
+
+1. Inspect existing product documentation and the closest implementation. Use feedback, observation, or usage data when available. Identify each role with distinct needs and locate the friction in the current journey. For each core story, state the role, situation, desired outcome, and why it matters, then give an observable acceptance criterion.
+2. Walk through the natural task order from the actual entry point. Check what information users need at each decision and what they can recover after failure or interruption. Diagram the current and proposed journeys where useful and trace data separately. When practical, observe representative users attempting the task from a goal without instructions.
+3. Use comparable products or internal work to explain what can carry over. For a material product choice, recommend an option and show which assumption could change the choice and how to test it. Use read-only feasibility checks to inform the discussion.
+4. Present the draft requirements and material open choices in chat. Discuss revisions and wait for explicit confirmation of the applicable PRD before giving a per-file implementation plan. Where the user has already confirmed those requirements, carry forward the confirmed scope, open risks, acceptance criteria, and dedicated Markdown path to `draft-change-plan`.
+5. Reuse the existing PRD path or the project's convention. With no convention, use `docs/YYYY-MM-DD-topic/prd.md`. Follow the repository's language conventions. If implementation is requested, write the PRD after the plan is approved and the user says to start, before editing implementation files. Separately authorized PRD writes and PRD-only requests follow the documentation edit workflow.
 
 Scale the draft to the feature. Keep a small but complete draft when the task is straightforward.
