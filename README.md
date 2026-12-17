@@ -62,9 +62,9 @@ can be selected automatically.
 
 ### Everyday requests
 
-- **Plan a feature.** “Add CSV export for orders. Work out the requirements
-  and give me a file-by-file plan before editing.” Review the PRD path and
-  acceptance checks in the plan, then say “Start” to approve the edits.
+- **Plan a feature.** “Add CSV export for orders. Draft a PRD for us to review
+  first.” Confirm the PRD, then review the file-by-file implementation plan.
+  Approve the plan and say “Start” when you are ready for edits.
 - **Investigate a problem.** “Find out why the order list is empty. Give me
   the cause and evidence.” Add “Then propose a fix” to get a change plan
   based on the findings.
