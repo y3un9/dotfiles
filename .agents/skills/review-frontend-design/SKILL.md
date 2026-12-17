@@ -5,12 +5,12 @@ description: Evaluate a web interface or proposed UI change for usability, respo
 
 # Review frontend design
 
-1. Identify the main user task and its entry point. Inspect the existing page or design and the closest comparable pages, shared components, tokens, and layout conventions.
-2. Walk through the task to its result. Check that the common action is easy to find, defaults make sense, state changes are visible, and users can recover after an error or interruption. Review loading, empty, error, and success states when they affect the task.
-   For the most common path, identify where users first look for the primary action and whether its label states the result. Keep the controls needed for that path visible, use safe defaults where the choice is predictable, and put low-frequency settings behind a secondary entry point when they are optional. Keep required choices and confirmations visible when they affect the outcome.
-3. Check the affected layouts using the project's breakpoints and browser targets. Consider touch, keyboard navigation, visible focus, accessible names, and contrast. Report which flows were tested in a browser or on a device and which were assessed only from source or design.
-4. Prioritize findings by their impact on task completion. Identify the screen or component, explain what happens to the user, recommend a change that fits project conventions, and describe how to verify it. Use relevant design precedents from the project's guidance when they clarify a choice.
-   When recommending a simpler flow, compare the current and proposed paths from the same starting point to the same result. Name the steps and decisions that disappear and what remains available under secondary controls. If retry is possible, check which inputs and progress are preserved and what the user has to repeat.
+Use [frontend-design](../../../.claude/rules/frontend-design.md) for the shared requirements where available.
+
+1. Identify the main task and its entry point. Open the closest comparable pages and match the affected controls and layout to their existing components, tokens, and patterns. Identify which existing screens to check if a shared component would change.
+2. Walk through the task to its result. Check where users first look for the primary action, what its label promises, and which choices are required. Exercise the loading, empty, error, and success states that affect the task. On retry or return from a secondary screen, check which inputs and progress are preserved and what users have to repeat.
+3. Exercise the affected path on mobile, tablet, and desktop, including portrait, landscape, and widths just below and at relevant breakpoints. Use the project's browser targets and try the relevant touch and keyboard paths. Check visible focus, accessible names, status announcements, and contrast. For platform-specific findings, record the browser, viewport, input method, and whether the evidence came from a real device, emulation, or source inspection. Mark gaps explicitly.
+4. Prioritize findings by their impact on task completion. Identify the screen or component, what happens to the user, the proposed change, and how to verify it. For a simpler flow, compare the current and proposed paths from the same entry point to the same result. Identify which steps and decisions are removed and where users can still find secondary controls.
 
 When a comparable product would help resolve a design choice, read the relevant
 section of [app design cases](references/app-design-cases.md). Choose a case

@@ -2,7 +2,7 @@
 
 ## Scope and responsive layouts
 
-- Apply when designing or changing a web interface. Check the project's design system, components, responsive breakpoints, and browser support targets first. Follow the project's conventions where they exist.
+- Apply when designing, reviewing, or changing a web interface. Follow the project's design system, responsive breakpoints, and browser support targets where they exist.
 - Automatically select `review-frontend-design` when available for design or review of a user-facing web interface or interaction. For a new feature with an undecided product workflow, first establish the requirements with `draft-prd`.
 - Use the fallback breakpoints below only when the project has no breakpoint policy. Measure the CSS viewport width, and use the device names as layout labels.
 
@@ -12,25 +12,23 @@
 | Tablet | `768px ≤ width < 1024px` |
 | Desktop | `≥ 1024px` |
 
-- Start with the mobile layout. Design, implement, and check the affected interface in all three layouts. Keep the main task usable in each layout. Check portrait, landscape, and widths just below and at each breakpoint. Add wider layouts with `min-width` when using the fallback breakpoints.
+- Start with the mobile layout and keep the main task usable on mobile, tablet, and desktop. Add wider layouts with `min-width` when using the fallback breakpoints.
 - Give the main task priority on narrow screens. On wider screens, show related context alongside it when that helps the task, such as a list and its detail view or a summary and its trend.
 
 ## Reuse components, styles, and page patterns
 
-- Before proposing a UI change, check the project's design rules and the closest existing pages. Identify the shared components, layout and interaction patterns, style classes or utilities, and design tokens those pages already use.
+- Before proposing a UI change, check the closest existing pages for reusable components, patterns, styles, and tokens.
 - Reuse an existing component or style directly when it meets the requirement. When a similar page owns its implementation locally, follow its layout or interaction pattern and compose it from existing building blocks. Keep page-specific differences local when sharing them would add unnecessary complexity.
 - If there is a gap, compare extending the shared component or style with a local implementation. Expand shared code when the difference fits its responsibility and existing callers can keep their expected behaviour. Check affected existing pages for appearance, interaction states, and accessibility. If a new implementation is needed, reuse the compatible primitives, styles, and tokens, and explain the gap in the plan.
 
 ## Browser compatibility and verification
 
 - Cover Safari on iOS, iPadOS, and macOS, Chrome on Android, and any other browsers required by the project. Check CSS and Web API support against the project's supported browser and OS versions. Use feature detection and provide a usable fallback where support varies.
-- For the affected flows, check safe areas, browser chrome and viewport sizing, the on-screen keyboard, scrolling, and touch. Make essential actions available without hover.
-- Exercise the key flows on representative viewports and target browsers. Use real devices where available for platform-specific behaviour, and state which checks ran on real devices, which used emulation, and which are still unverified.
+- Exercise the key flows on representative viewports and target browsers. Account for touch, scrolling, safe areas, browser chrome, and the on-screen keyboard. Make essential actions available without hover. Use real devices where available for platform-specific behaviour and state the verification coverage and gaps.
 
 ## Design references and interface clarity
 
-- Start with the simplest interface that lets users complete the most common tasks. Show the information and controls they need by default. Add complexity when an explicit requirement or the task calls for it.
-- Make the current task and primary action easy to identify. Put frequently used actions where users naturally look, and use labels that make the outcome clear. Reduce the steps and decisions needed to complete common tasks. Keep necessary confirmation for actions with significant consequences.
+- Start with the simplest interface that lets users complete the most common tasks. Put the information and controls they need where they naturally look, label primary actions by the result, and minimize required steps and decisions. Keep necessary confirmation for actions with significant consequences.
 - Provide sensible defaults for common tasks. Offer additional controls or customization through advanced options, settings, or a dedicated entry point when users need them.
 - Compare best practices from similar applications and use the pattern that best fits the user's task, platform, and project conventions as the basis for the primary recommendation. Consult the [app design cases](../../.agents/skills/review-frontend-design/references/app-design-cases.md) when relevant.
 - Consult current official guidance when designing or revising visuals, layouts, interactions, motion, and accessibility. Prefer patterns that fit the task and the project's visual and interaction conventions.
